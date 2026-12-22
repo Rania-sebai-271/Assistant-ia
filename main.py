@@ -5,33 +5,19 @@ load_dotenv()
 api_key=os.getenv("OPENROUTER_API_KEY")
 client=OpenAI(api_key=api_key,base_url="https://openrouter.ai/api/v1")
 
-#question=input("Ask your programming question:: ")
-messages=[
-    {
-        "role":"system",
-        "content":"You are a friendly python teacher . Explain everything in simple french  with a practical exemples"
-    },
+question=input("Ask your programming question: ")
 
-    {
-        "role":"user",
-        "content":"My name is Rania"
-    },
-
-    {
-        "role":"assistant",
-        "content":"Nice to meet you, Rania!"
-    },
-    
-    {
-        "role":"user",
-        "content":"what is my name?"
-    }
-    
-]
 res=client.chat.completions.create(
     model="openrouter/free",
-    messages=messages
+    messages=[
+        {"role": "system",
+        "content": "You are a helpful assistant."
+        },  
+        {
+        "role": "user",
+        "content": question
+        }   
+    ]
 )
-
-#print("\n AI Answer:")
+print("\n AI Answer:")
 print(res.choices[0].message.content)
