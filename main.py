@@ -28,8 +28,11 @@ while True:
 
     response=client.chat.completions.create(
         model="openrouter/free",
-        messages=messages
-    
+        messages=messages,
+        stream=True
     )
-    answer=response.choices[0].message.content
-    print("\nAi:",answer)
+
+    for chunk in response:
+        content=chunk.choices[0].delta.content
+        if content is not None:
+            print(content,end="",flush=True)
