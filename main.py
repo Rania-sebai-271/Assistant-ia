@@ -8,12 +8,12 @@ client=OpenAI(api_key=api_key,base_url="https://openrouter.ai/api/v1")
 
 print("Ai assistant started!")
 print("Type /exit to stop the conversation")
+
 while True:
     question=input("Ask your programming question: ")
     if question=="/exit":
         print("Goodbye!")
         break
-
     messages=[
         
         {
@@ -25,14 +25,17 @@ while True:
             "content": question
         }
     ]
+    try:
+        response=client.chat.completions.create(
+            model="openrouter/free",
+            messages=messages,
+            stream=True
+        )
 
-    response=client.chat.completions.create(
-        model="openrouter/free",
-        messages=messages,
-        stream=True
-    )
+        for chunk in response:
+            content=chunk.choices[0].delta.content
+            if content is not None:
+                print(content,end="",flush=True)
 
-    for chunk in response:
-        content=chunk.choices[0].delta.content
-        if content is not None:
-            print(content,end="",flush=True)
+    except Exception as e:
+        print("Error:",e)
