@@ -30,11 +30,14 @@ while True:
     try:
         res=client.chat.completions.create(
             model="openrouter/free",
-            messages=messages
+            messages=messages,
+            stream= True
         )
-
-        answer=res.choices[0].message.content
-        print("\nAi",answer)
+        answer=""
+        for chunk in res:
+            content= chunk.choices[0].delta.content
+            if content is not None:
+                print(content,end="",flush=True)
 
         #Append the answer to the conversation history
         memory.append({
